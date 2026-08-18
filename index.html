@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Datos para transferencia</title>
+<style>
+body{margin:0;background:#eef3f8;font-family:Arial,sans-serif;color:#102a43}
+main{max-width:850px;margin:auto;padding:12px}
+h1{text-align:center;font-size:28px}
+.poster-wrap{position:relative;max-width:700px;margin:auto}
+.poster{width:100%;display:block;border-radius:18px;box-shadow:0 7px 22px #0002}
+.copy-btn{position:absolute;right:3%;width:21%;height:6%;border:0;border-radius:10px;background:transparent;color:transparent;cursor:pointer}
+.copy-btn:focus{outline:3px solid #0b5cff}
+.account-list{max-width:700px;margin:18px auto}
+.account{background:white;border-radius:14px;padding:13px;margin:9px 0;box-shadow:0 3px 12px #0001;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.account code{font-size:17px;font-weight:800;flex:1;word-break:break-all}
+.account button{background:#0b5cff;color:white;border:0;border-radius:9px;padding:10px 12px;font-weight:800}
+.note{max-width:700px;margin:15px auto;text-align:center;color:#52606d;font-size:14px}
+</style></head>
+<body><main>
+<h1>Datos para transferencia</h1>
+<div class="poster-wrap"><img class="poster" src="datos-transferencia.png" alt="Datos para transferencia"><button class="copy-btn" style="top:22.5%" onclick="copyClabe('014790140025177462',this)" aria-label="Copiar CLABE">Copiar CLABE</button><button class="copy-btn" style="top:36.5%" onclick="copyClabe('137790104716800314',this)" aria-label="Copiar CLABE">Copiar CLABE</button><button class="copy-btn" style="top:50.5%" onclick="copyClabe('137790104716800314',this)" aria-label="Copiar CLABE">Copiar CLABE</button><button class="copy-btn" style="top:64.5%" onclick="copyClabe('012180015820530190',this)" aria-label="Copiar CLABE">Copiar CLABE</button><button class="copy-btn" style="top:78.5%" onclick="copyClabe('722969010376608312',this)" aria-label="Copiar CLABE">Copiar CLABE</button></div>
+<div class="account-list"><div class="account"><strong>Santander</strong><span>Yessenia Felix</span><code>014790140025177462</code><button onclick="copyClabe('014790140025177462',this)">📋 Copiar CLABE</button></div><div class="account"><strong>Mercado Pago</strong><span>Yessenia Félix</span><code>137790104716800314</code><button onclick="copyClabe('137790104716800314',this)">📋 Copiar CLABE</button></div><div class="account"><strong>BanCoppel</strong><span>Yessenia Félix</span><code>137790104716800314</code><button onclick="copyClabe('137790104716800314',this)">📋 Copiar CLABE</button></div><div class="account"><strong>BBVA</strong><span>Yessenia Félix</span><code>012180015820530190</code><button onclick="copyClabe('012180015820530190',this)">📋 Copiar CLABE</button></div><div class="account"><strong>Mercado Pago</strong><span>Pablo Rodríguez</span><code>722969010376608312</code><button onclick="copyClabe('722969010376608312',this)">📋 Copiar CLABE</button></div></div>
+<p class="note">Al tocar “Copiar CLABE”, la CLABE queda en el portapapeles para pegarla en tu banca móvil. Verifica el nombre del beneficiario antes de confirmar.</p>
+</main>
+<script>
+async function copyClabe(clabe,btn){
+ try{await navigator.clipboard.writeText(clabe)}catch(e){
+  const t=document.createElement('textarea');t.value=clabe;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();
+ }
+ const old=btn.innerHTML;btn.innerHTML='✓ Copiada';setTimeout(()=>btn.innerHTML=old,1600);
+}
+</script></body></html>
